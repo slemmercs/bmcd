@@ -90,10 +90,6 @@ pub fn config(cfg: &mut web::ServiceConfig) {
     .service(backup_handler);
 }
 
-pub fn info_config(cfg: &mut web::ServiceConfig) {
-    cfg.service(info_handler);
-}
-
 fn flash_status_guard(context: &GuardContext<'_>) -> bool {
     let Some(query) = context.head().uri.query() else {
         return false;
@@ -143,11 +139,6 @@ async fn backup_handler() -> impl Responder {
         }
         Err(e) => HttpResponse::InternalServerError().body(e.to_string()),
     }
-}
-
-#[get("/info")]
-async fn info_handler() -> impl Responder {
-    get_system_information().await.into()
 }
 
 async fn api_entry(
